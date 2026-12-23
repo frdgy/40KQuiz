@@ -1,0 +1,15 @@
+{
+  "name": "40kquiz",
+  "private": true,
+  "type": "module",
+  "license": "GPL-3.0-only",
+  "scripts": {
+    "start": "http-server . -p 8040 -c-1",
+    "test": "node --test tests/engine.test.js",
+    "e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "http-server": "14.1.1"
+  }
+}
