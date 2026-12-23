@@ -38,9 +38,10 @@ test('every role has complete copy and an illustration', () => {
 });
 
 test('no role title leaks into the questions or answers', () => {
-  const copy = QUESTIONS.flatMap((q) => [q.ask, ...q.answers.map((x) => x.text)]).join(' ').toLowerCase();
-  for (const word of ['servitor', 'cape', 'lantern', 'skull', 'starch', 'purity', 'kindling', 'footstool', 'lectern', 'commissar', 'sandbag', 'cherub']) {
-    assert.ok(!copy.includes(word), word);
+  const copy = QUESTIONS.flatMap((q) => [q.ask, ...q.answers.map((x) => x.text)]).join(' ');
+  for (const word of ['servitor', 'cape', 'lantern', 'skull', 'starch', 'purity', 'kindling', 'footstool', 'lectern', 'commissar', 'sandbag', 'cherub',
+    'autoloader', 'cannon', 'ablative', 'hull', 'spare', 'mine detector', 'mines', 'grox', 'ork', '’umie', 'blotter', 'relic', 'reliquary', 'finger', 'bone']) {
+    assert.doesNotMatch(copy, new RegExp(`(?<!\\p{L})${word}s?(?!\\p{L})`, 'iu'));
   }
 });
 
@@ -65,9 +66,11 @@ test('random answers spread fairly across roles', () => {
   const runs = 60000;
   const tally = Object.fromEntries(ids.map((id) => [id, 0]));
   for (let i = 0; i < runs; i++) tally[assign(QUESTIONS.map((q) => rand(q.answers.length)))]++;
+  // Within 0.6 to 1.5 times an even share, however many roles there are.
+  const even = 1 / ids.length;
   for (const id of ids) {
     const share = tally[id] / runs;
-    assert.ok(share > 0.05 && share < 0.13, `${id}: ${(share * 100).toFixed(1)}%`);
+    assert.ok(share > even * 0.6 && share < even * 1.5, `${id}: ${(share * 100).toFixed(1)}%`);
   }
 });
 

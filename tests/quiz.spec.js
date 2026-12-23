@@ -56,7 +56,7 @@ test('a double-click answers only one question', async ({ page }) => {
 });
 
 test('corrupt saved answers are ignored', async ({ page }) => {
-  await page.addInitScript(() => sessionStorage.setItem('40kquiz-answers', '[9,"x"]'));
+  await page.addInitScript(() => sessionStorage.setItem('40kquiz-answers-v2', '[9,"x"]'));
   await page.goto('/');
   await expect(page.getByRole('button', { name: 'Begin' })).toBeVisible();
 });

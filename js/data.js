@@ -163,10 +163,115 @@ export const ROLES = {
       ['Opportunities for growth', 'Prevented, at some expense'],
     ],
   },
+  loader: {
+    kin: 'hull',
+    title: 'Autoloader, macro-cannon',
+    short: 'one four-thousandth of an autoloader',
+    verdict: 'You wanted to be part of something enormous. Take hold of the chain.',
+    about: 'The word “auto” refers to how the officers experience it. You and four thousand others will drag a shell the size of a chapel into a gun, hear a noise, and then do it again.',
+    facts: [
+      ['Department', 'Imperial Navy, Gunnery (Manual Automation)'],
+      ['You report to', 'The person pulling in front of you'],
+      ['Term of service', 'One broadside at a time'],
+      ['Opportunities for growth', 'Forearms'],
+    ],
+  },
+  hull: {
+    kin: 'loader',
+    title: 'Ablative crew, lower decks',
+    short: 'ablative crew',
+    verdict: 'You have always put yourself between others and harm. We have measured how much harm.',
+    about: 'You will live in the compartment between the outer hull and the important compartment. On the ship’s plans you are shown in the same colour as the insulation.',
+    facts: [
+      ['Department', 'Imperial Navy, Hull (Soft)'],
+      ['You report to', 'The bulkhead'],
+      ['Term of service', 'Until first contact'],
+      ['Opportunities for growth', 'Expansion, in vacuum'],
+    ],
+  },
+  parts: {
+    kin: 'relic',
+    title: 'Servitor, spare parts',
+    short: 'spare parts for a servitor',
+    verdict: 'You have so much to give. We have made a list and brought a crate.',
+    about: 'To be clear, you will not be a servitor. That post needs all of you in one place. You will sit on a shelf in good order until something falls off somebody else.',
+    facts: [
+      ['Department', 'Adeptus Mechanicus, Stores'],
+      ['You report to', 'Shelves 9, 14 and 22'],
+      ['Term of service', 'Varies by part'],
+      ['Opportunities for growth', 'Your left arm is expected to go far'],
+    ],
+  },
+  mine: {
+    kin: 'grox',
+    title: 'Mine detector, Penal Legion',
+    short: 'a mine detector',
+    verdict: 'You have never been afraid to take the first step. Please take it over there.',
+    about: 'You will walk ahead of the tanks in a straight line. There is no equipment to learn, and you will know at once when you have done well.',
+    facts: [
+      ['Department', 'Astra Militarum, Penal Legions (Surveying)'],
+      ['You report to', 'The field'],
+      ['Term of service', 'Single use'],
+      ['Opportunities for growth', 'You will cover a wide area'],
+    ],
+  },
+  grox: {
+    kin: 'mine',
+    title: 'Grox feed',
+    short: 'grox feed',
+    verdict: 'You hoped to nurture a living thing. It is nine feet long and has been told all about you.',
+    about: 'The grox is a bad-tempered reptile that feeds much of the Imperium, and something has to feed the grox. It bites everyone. Try not to feel singled out.',
+    facts: [
+      ['Department', 'Departmento Munitorum, Livestock'],
+      ['You report to', 'The trough'],
+      ['Term of service', 'Two feedings, three if it is distracted'],
+      ['Opportunities for growth', 'The grox’s'],
+    ],
+  },
+  lucky: {
+    kin: 'blotter',
+    title: 'Ork’s lucky ’umie',
+    short: 'an Ork’s lucky ’umie',
+    verdict: 'You make people feel fortunate to have found you. He found you in some wreckage.',
+    about: 'You will hang from the front of a very loud vehicle in a small cage. The Ork believes you make it go faster. You must never suggest otherwise, because so far it does.',
+    facts: [
+      ['Department', 'Clerical error, forwarded to the skin-cape desk'],
+      ['You report to', 'Da Boss'],
+      ['Term of service', 'Until he loses a fight'],
+      ['Opportunities for growth', 'A bigger cage, painted red'],
+    ],
+  },
+  blotter: {
+    kin: 'lucky',
+    title: 'Scribe’s blotter',
+    short: 'a scribe’s blotter',
+    verdict: 'You take in everything around you. Today that is four pints of ink.',
+    about: 'You will be pressed face down on tithe records until they are dry. You will also absorb blame, since a world was lost to a smudge last year and somebody has to have been the blotter.',
+    facts: [
+      ['Department', 'Adeptus Administratum, Damp Documents'],
+      ['You report to', 'The inkwell'],
+      ['Term of service', 'Until saturated'],
+      ['Opportunities for growth', 'Some swelling at the edges'],
+    ],
+  },
+  relic: {
+    kin: 'parts',
+    title: 'Reliquary finger bone',
+    short: 'a reliquary finger bone',
+    verdict: 'You have always felt there was something sacred in you. It is the second finger on the left.',
+    about: 'You will be venerated by millions as the finger of Saint Ovarra, who already has thirty-one of them. The rest of you is not needed at this time.',
+    facts: [
+      ['Department', 'Adeptus Ministorum, Relics (Assorted)'],
+      ['You report to', 'The label'],
+      ['Term of service', 'Eternal, pending an audit'],
+      ['Opportunities for growth', 'A nicer box'],
+    ],
+  },
 };
 
 const a = (role, text, heard) => ({ role, text, heard });
 
+// Mix each role’s answers through the quiz: ties favour later questions.
 export const QUESTIONS = [
   { ask: 'When the room goes quiet and no one needs anything from you, who is still there?', answers: [
     a('lantern', 'Someone watchful. I notice more when I’m not performing.', 'Stays on in an empty room.'),
@@ -180,11 +285,23 @@ export const QUESTIONS = [
     a('stool', 'Nothing with my name on it. Just some ease I made for someone.', 'Wants to make somebody comfortable. Height acceptable.'),
     a('kindling', 'One bright thing. I would rather burn than linger.', 'Volunteered. We have this in writing.'),
   ] },
+  { ask: 'When have you felt most like yourself?', answers: [
+    a('loader', 'Pulling alongside others, when I couldn’t tell my effort from theirs.', 'Cannot tell own effort from others’. Nor will we.'),
+    a('relic', 'When someone held on to me because they needed something to believe in.', 'Comforting to hold. Easily pocketed.'),
+    a('grox', 'At a long table, surrounded by life and appetite.', 'At ease around appetite.'),
+    a('blotter', 'When someone told me everything, and I simply took it in.', 'Absorbent.'),
+  ] },
   { ask: 'Think of a promise you kept long after it stopped being easy. Why did you keep it?', answers: [
     a('seal', 'Because my word is the only thing that is wholly mine.', 'Adheres. Continues to adhere when wet.'),
     a('lectern', 'Because someone was leaning on it, even if they never knew.', 'Can be leaned on.'),
     a('example', 'Because I was afraid of who I’d be if I broke it.', 'Responds to fear. Will help others do the same.'),
     a('cherub', 'Because I still believe in the person who made it.', 'Unspoiled. Keep away from newspapers.'),
+  ] },
+  { ask: 'What does courage look like when nobody is watching?', answers: [
+    a('hull', 'Staying exactly where you are.', 'Will remain in position during decompression.'),
+    a('parts', 'Letting yourself be taken apart, and trusting that it’s for the best.', 'Consents to disassembly.'),
+    a('mine', 'Taking the first step before you know what’s under it.', 'Happy to go first. Shoe size noted.'),
+    a('lucky', 'Laughing in a place where you have every reason not to.', 'Keeps spirits up in captivity.'),
   ] },
   { ask: 'When did you last change your mind about something that mattered?', answers: [
     a('door', 'Recently. I try to stay open.', 'Opens. Closing still to be tested.'),
@@ -198,11 +315,23 @@ export const QUESTIONS = [
     a('lectern', 'A steady place to say the difficult thing aloud.', 'Remains at chest height throughout.'),
     a('cape', 'Protection. I put myself between them and the weather.', 'Water-resistant.'),
   ] },
+  { ask: 'What did the hardest year of your life teach you?', answers: [
+    a('loader', 'That you get through it one pull at a time.', 'Already understands the chain.'),
+    a('mine', 'That I can walk into the unknown and find out what’s there.', 'Finds out.'),
+    a('parts', 'That I’m more than the sum of what happened to me.', 'We have done the sum. It comes to eleven pieces.'),
+    a('blotter', 'That I take on too much of what other people spill.', 'Takes on spills. No upper limit given.'),
+  ] },
   { ask: 'Where do you carry your grief?', answers: [
     a('sandbag', 'Low and heavy. It has made me harder to knock down.', 'Low centre of gravity.'),
     a('stool', 'In my back. I’ve bent a long way under it, and I’m still here.', 'Already bends at the correct angle.'),
     a('kindling', 'Close to the surface. It catches at the smallest thing.', 'Low ignition point.'),
     a('cherub', 'I try to rise above it, and most days I do.', 'Can hover.'),
+  ] },
+  { ask: 'What are you to the people who love you?', answers: [
+    a('hull', 'The wall between them and the cold.', 'Rated for hard vacuum, briefly.'),
+    a('relic', 'Something they keep close, even when I’m far away.', 'Can be kept close while the rest is far away.'),
+    a('grox', 'Nourishment. I hope they leave me fuller than they came.', 'Filling.'),
+    a('lucky', 'A piece of luck they never expected.', 'Lucky. Keep this from the greenskins.'),
   ] },
   { ask: 'What would you do with a year in which nothing was asked of you?', answers: [
     a('kindling', 'Give myself completely to one thing, and see what’s left.', 'We checked. Nothing is left.'),
@@ -216,11 +345,23 @@ export const QUESTIONS = [
     a('cherub', 'That part of me never quite grew up.', 'Saves us a step.'),
     a('sandbag', 'That I may not be the hero, and the line still needs holding.', 'Will lie along the line. Stackable.'),
   ] },
+  { ask: 'What would you most like to be trusted with?', answers: [
+    a('loader', 'A small part of something enormous.', 'Part is small. Shell is four storeys.'),
+    a('hull', 'The safety of people who will never know my name.', 'Name not recorded, as requested.'),
+    a('mine', 'The way ahead.', 'Will establish where the way ahead is not.'),
+    a('relic', 'Somebody’s faith.', 'Will not contradict the label.'),
+  ] },
   { ask: 'Someone you love is about to make a mistake you once made. What do you do?', answers: [
     a('lantern', 'Go with them, and keep a light on the path.', 'Portable.'),
     a('stool', 'Let them. I’ll be there to take the weight when it lands.', 'Rated for one Inquisitor in full plate.'),
     a('seal', 'Tell them once, in writing, so they can return to it when they’re ready.', 'Comes with own text.'),
     a('example', 'Show them the scar. I’d rather be a warning than a silence.', 'Would rather be a warning.'),
+  ] },
+  { ask: 'Which of your qualities do people tend to overlook?', answers: [
+    a('parts', 'How many different things I can be, depending on who needs me.', 'Compatible with most models.'),
+    a('grox', 'My warmth. You have to get close to notice it.', 'Best served warm. It will get close.'),
+    a('lucky', 'My good humour. It has carried me through some strange company.', 'Tolerates strange company. Has not mentioned the smell.'),
+    a('blotter', 'My discretion. I’ve held many secrets without letting them show.', 'Stains do not show.'),
   ] },
   { ask: 'How do you recognise a good ending?', answers: [
     a('door', 'Something opens on the other side of it.', 'Has grasped the principle of doors.'),
@@ -233,6 +374,18 @@ export const QUESTIONS = [
     a('seal', 'The option of leaving. I chose one thing and stayed with it.', 'Does not peel.'),
     a('starch', 'Parts of myself, to people who needed them more.', 'Already in portions.'),
     a('kindling', 'My caution. I’ve never felt so alive as when I let it go.', 'No safety concerns raised.'),
+  ] },
+  { ask: 'What remains of you when everything inessential is taken away?', answers: [
+    a('loader', 'My hands, and the will to use them.', 'Hands confirmed. Will is optional.'),
+    a('parts', 'More than you’d think. I’m still finding pieces.', 'So are we.'),
+    a('relic', 'Something small and true.', 'Small. We can put “true” on the box.'),
+    a('lucky', 'My stubbornness. Fate has tried, and I’m still here.', 'Still here. Unusual for the role.'),
+  ] },
+  { ask: 'How would you like to meet your last day?', answers: [
+    a('hull', 'At my post, with my back to the wall.', 'Is the wall.'),
+    a('mine', 'Mid-stride.', 'Approved.'),
+    a('grox', 'Giving something back to the living world.', 'The living world is hungry. It has been told.'),
+    a('blotter', 'Quietly, having taken in as much of life as I could hold.', 'Replace when saturated.'),
   ] },
   { ask: 'If your whole life were one sentence, what would the verb be?', answers: [
     a('stool', 'To support.', 'Sits level on most floors.'),
