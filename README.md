@@ -2,7 +2,7 @@
 
 What is your job in the Imperium?
 
-A twelve-question personality quiz set in the Warhammer 40,000 universe. The
+A twenty-question personality quiz set in the Warhammer 40,000 universe. The
 questions are sincere. The jobs are not.
 
 ## Run it
@@ -27,6 +27,8 @@ server and won't work if you open `index.html` straight from disk.
 | `js/engine.js` | Scoring |
 | `js/art.js` | The illustrations |
 | `js/app.js` | Screens and navigation |
+
+If you add or reorder questions, also bump `KEY` in `js/app.js`.
 
 Each answer gives 2 points to its role and 1 to that role's `kin`. The highest
 score wins, and ties go to the role chosen most recently. `npm test` fails if a

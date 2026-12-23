@@ -2,7 +2,9 @@ import { QUESTIONS, ROLES } from './data.js';
 import { assign, isComplete, isValid } from './engine.js';
 import { ART, ASSESSOR } from './art.js';
 
-const KEY = '40kquiz-answers';
+// Bump the version when questions are added or reordered, so answers saved
+// against the old order are dropped.
+const KEY = '40kquiz-answers-v2';
 const app = document.getElementById('app');
 const status = document.getElementById('status');
 
@@ -46,7 +48,7 @@ function intro() {
   const started = answers.length > 0;
   show(stage(`
     <h1 tabindex="-1">What is your place in the Imperium?</h1>
-    <p class="lead">Among countless billions, one role was made for you. These twelve questions will help you find it.</p>
+    <p class="lead">Among countless billions, one role was made for you. These twenty questions will help you find it.</p>
     <p>Take your time. Answer as the person you are, not the one you think we are looking for. Every life has its purpose, and every answer is read with care.</p>
     <div class="row"><button class="main" data-do="${started ? 'resume' : 'begin'}">${started ? 'Continue' : 'Begin'}</button>
     ${started ? '<button class="quiet" data-do="begin">Start again</button>' : ''}</div>`), 'intro');
@@ -103,7 +105,7 @@ function result() {
 async function copy() {
   const id = assign(answers);
   const url = `${location.href.split('#')[0]}#${id}`;
-  const text = `I answered twelve searching questions about my inner life. The Imperium has assigned me to serve as ${ROLES[id].short}. ${url}`;
+  const text = `I answered twenty searching questions about my inner life. The Imperium has assigned me to serve as ${ROLES[id].short}. ${url}`;
   const out = document.getElementById('copied');
   try {
     await navigator.clipboard.writeText(text);
