@@ -29,8 +29,10 @@ const roleInUrl = () => {
   return Object.hasOwn(ROLES, id) ? id : null;
 };
 
-function show(html, name) {
+function show(html, name, rare = false) {
   app.innerHTML = html;
+  document.body.toggleAttribute('data-rare', rare);
+  document.querySelector('meta[name=theme-color]').content = rare ? '#e2a91c' : '#050404';
   document.body.dataset.screen = name;
   document.body.style.setProperty('--burn', answers.length / QUESTIONS.length);
   scrollTo(0, 0);
@@ -76,7 +78,9 @@ function ledger(id) {
   }).join('');
   return `<section class="ledger"><div class="wrap">
     <h2>How we reached this decision</h2>
-    <p>Your answers were read with care by a clerk who has nineteen seconds per citizen.</p>
+    <p>${ROLES[id].rare
+    ? 'No single answer was decisive. Yours ran in so many directions that we could think of only one other thing with that many bends.'
+    : 'Your answers were read with care by a clerk who has nineteen seconds per citizen.'}</p>
     <ol>${rows}</ol></div></section>`;
 }
 
@@ -86,10 +90,11 @@ function result() {
   const id = shared ?? own;
   const mine = id === own;
   const r = ROLES[id];
+  const decree = r.rare ? ', by rare and solemn decree,' : '';
   show(`<section class="verdict"><div class="wrap">
       <div class="object">${ART[id]}</div>
       <div>
-        <p class="count">${mine ? 'You have been assigned to serve as' : 'A citizen you may know was assigned to serve as'}</p>
+        <p class="count">${mine ? `You have${decree} been assigned to serve as` : `A citizen you may know was${decree} assigned to serve as`}</p>
         <h1 tabindex="-1">${r.title}</h1>
         <p class="lead">${r.verdict}</p>
         <p>${r.about}</p>
@@ -99,7 +104,7 @@ function result() {
     : '<button class="main" data-do="begin">Find your own place</button>'}</div>
         <p id="copied" role="status"></p>
       </div></div></section>
-    ${mine ? ledger(id) : ''}`, 'result');
+    ${mine ? ledger(id) : ''}`, 'result', !!r.rare);
 }
 
 async function copy() {
@@ -109,7 +114,9 @@ async function copy() {
   const out = document.getElementById('copied');
   try {
     await navigator.clipboard.writeText(text);
-    out.textContent = 'Copied. Tell your family while you can.';
+    out.textContent = ROLES[id].rare
+      ? 'Copied. You will have two centuries to tell your family.'
+      : 'Copied. Tell your family while you can.';
   } catch {
     out.textContent = text; // clipboard blocked: show it so it can be selected
   }
