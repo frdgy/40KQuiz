@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { QUESTIONS, ROLES } from '../js/data.js';
 import { assign } from '../js/engine.js';
+import { variedAnswers } from './helpers.js';
 
 const heading = (page) => page.getByRole('heading', { level: 1 });
 const answer = (page, q, i) => page.getByRole('button', { name: QUESTIONS[q].answers[i].text }).click();
@@ -76,6 +77,18 @@ test('the copied result links to a page that shows the role', async ({ page, con
   await friend.getByRole('button', { name: 'Find your own place' }).click();
   await expect(heading(friend)).toHaveText(QUESTIONS[0].ask);
   expect(new URL(friend.url()).hash).toBe('');
+});
+
+test('the rare job turns the page gold, and appealing turns it back', async ({ page }) => {
+  const background = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  await complete(page, variedAnswers());
+  await expect(heading(page)).toHaveText('Toxic Sludge Declogger');
+  expect(await background()).toBe('rgb(226, 169, 28)');
+  await expect(page.getByText('by rare and solemn decree')).toBeVisible();
+  await expect(page.locator('.wax')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Appeal the decision' }).click();
+  await expect(heading(page)).toHaveText(QUESTIONS[0].ask);
+  expect(await background()).toBe('rgb(5, 4, 4)');
 });
 
 for (const id of Object.keys(ROLES)) {

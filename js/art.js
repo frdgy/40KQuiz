@@ -91,6 +91,14 @@ export const ART = {
     <path d="M72 76H168V188H72Z" fill="${S}"/><path d="M84 176C98 160 142 160 156 176V188H84Z" fill="${R}"/>
     <path d="M110 168C104 158 112 154 112 146 112 138 106 134 112 128 118 126 122 126 128 128 134 134 128 138 128 146 128 154 136 158 130 168ZM112 124C108 118 114 114 114 108 112 102 116 98 120 98S128 102 126 108C126 114 132 118 128 124ZM115 94C110 86 114 78 120 78S130 86 125 94Z" fill="${F}"/>
     <path d="M78 80V184M162 80V184" stroke="${B}" stroke-width="10"/><path d="M58 186H182V202H58Z" fill="${B}"/><path d="M126 186H182V202H126Z" fill="${D}"/><path d="M44 202H196V226H44Z" fill="${M}"/><path d="M126 202H196V226H126Z" fill="${N}"/><path d="M92 206H148V222H92Z" fill="${F}"/><path d="M100 214H140" stroke="${K}" stroke-width="3"/>`),
+  // Drawn for the gold page, so its colours differ from the rest.
+  declogger: svg(`<g fill="#fff3c4">${Array.from({ length: 24 }, (_, i) => `<path d="M120 100 ${i % 2 ? '113-6H127' : '108-26H132'}Z" transform="rotate(${i * 15} 120 100)"/>`).join('')}</g><circle cx="120" cy="84" r="58" fill="#fffbe8"/><circle cx="120" cy="84" r="49" fill="#d99a12"/>
+    <path d="M74 206C72 146 88 124 120 124S168 146 166 206Z" fill="#fffbe8"/><path d="M126 124C156 126 168 150 166 206H132C146 176 146 146 126 124Z" fill="#dfc27a"/><path d="M92 128 120 162 148 128 156 134 126 172V206H114V172L84 134Z" fill="${S}"/>
+    ${skull(120, 88, .72)}<path d="M82 50 92 30 104 44 120 20 136 44 148 30 158 50Z" fill="${S}"/><circle cx="120" cy="20" r="5" fill="${R}"/>
+    <path d="M194 62V196" stroke="${S}" stroke-width="9" stroke-linecap="round"/><path d="M172 64C172 26 216 26 216 64Z" fill="${R}"/><path d="M198 36C212 40 216 50 216 64H202C206 54 204 44 198 36Z" fill="${S}"/><path d="M168 62H220V72H168Z" fill="${S}"/>
+    <path d="M158 156 190 138" stroke="#dfc27a" stroke-width="16" stroke-linecap="round"/><circle cx="194" cy="136" r="10" fill="${B}"/><path d="M82 156 66 184" stroke="#fffbe8" stroke-width="16" stroke-linecap="round"/>
+    <path d="M14 192H226V234H14Z" fill="${N}"/><path d="M14 192H226V204H14Z" fill="${M}"/><path d="M4 186H30V240H4ZM210 186H236V240H210Z" fill="${M}"/>
+    <path d="M52 192C60 178 82 186 92 180 108 172 122 184 138 180 156 176 168 182 182 192V204C182 216 172 216 172 206 172 200 164 200 164 208V222C164 232 150 232 150 222V210C150 202 138 202 138 210 138 218 126 218 126 208 126 200 104 200 104 210V226C104 236 90 236 90 226V208C90 200 78 200 78 210 78 218 66 218 66 208 66 200 52 202 52 192Z" fill="#7f9a1c"/><circle cx="84" cy="190" r="4" fill="#c3d845"/><circle cx="142" cy="188" r="5" fill="#c3d845"/><circle cx="112" cy="191" r="3" fill="#c3d845"/>`),
 };
 
 // The assessor on the title and question screens. app.js lowers .burn (the

@@ -63,6 +63,17 @@ dt{color:var(--dim)}dd{margin:0}
 .said{font-style:italic}.heard{font-weight:600}
 .said span,.heard span{display:block;font:400 16px/1.5 Grenze,Georgia,serif;color:#5a4636}
 .wax{position:absolute;right:0;top:16px;background:var(--red);color:#fff6e4;padding:4px 14px;border-radius:47% 53% 44% 56%/58% 46% 54% 42%;transform:rotate(-4deg);font-size:17px}
+/* The rare result: the Emperor's gold, crimson and ivory across the whole page. */
+[data-rare]{color-scheme:light;--black:#e2a91c;--bone:#2b0709;--dim:#5a1712;--red:#8c0f1a;--ink:#2b0709;background:#e2a91c}
+[data-rare] .verdict{background:radial-gradient(circle at 26% 40%,#ffe899,#f0bf3a 38%,#d99a12 100%)}
+[data-rare] .object{background:none}
+[data-rare] .object svg{overflow:visible}
+[data-rare] .main:hover{background:#ab1623}
+[data-rare] :is(dl,dl div){border-color:#8a5a08}
+[data-rare] .ledger{background:#fffbe8}
+[data-rare] .ledger li{border-color:#d99a12}
+[data-rare] footer{background:#6d0a12;color:#ffe9a8}
+
 footer{padding:20px var(--gutter);color:var(--dim);font-size:16px;text-align:center}
 
 @media(max-width:640px){

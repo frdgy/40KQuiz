@@ -5,7 +5,7 @@
 // down) and the roles are the joke, and never appear before the result page.
 
 // `kin` is the role that also gains a little from each answer.
-// Kinships come in mutual pairs.
+// Kinships come in mutual pairs. A `rare` role has no kin and no answers.
 export const ROLES = {
   door: {
     kin: 'lectern',
@@ -265,6 +265,20 @@ export const ROLES = {
       ['You report to', 'The label'],
       ['Term of service', 'Eternal, pending an audit'],
       ['Opportunities for growth', 'A nicer box'],
+    ],
+  },
+  // The rare one. No answer points here: see RARE_BREADTH in engine.js.
+  declogger: {
+    rare: true,
+    title: 'Toxic Sludge Declogger',
+    short: 'a Toxic Sludge Declogger, by rare and solemn decree',
+    verdict: 'The Emperor protects. You unclog.',
+    about: 'This is the most important job in the bowels of a Hive City. Forty billion people live above the pipe, and every one of them is relying on you. Records indicate that it also has the longest expected lifespan of any job outside the Militarum. You will therefore experience the most suffering, by several orders of magnitude.',
+    facts: [
+      ['Department', 'Hive Sanitation, everything below sub-level 900'],
+      ['You report to', 'The Emperor, in prayer. The pipe, in practice'],
+      ['Term of service', 'Two hundred and twelve years. We are so sorry'],
+      ['Expected suffering', 'Continued on a separate sheet, and a separate cart'],
     ],
   },
 };
